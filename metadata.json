@@ -1,0 +1,6 @@
+{
+  "name": "SEE & ENJOY by MITROX",
+  "description": "SEE & ENJOY by MITROX: four golden worlds for trips, pets, DIY repairs and help for all. Community posts, guides, photo sharing and live calls from your neighbours.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

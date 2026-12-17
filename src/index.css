@@ -1,0 +1,445 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --font-heading: "Cinzel", ui-serif, Georgia, serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cinzel", ui-serif, Georgia, serif;
+  --font-script: "Great Vibes", "Segoe Script", cursive;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    --background: 208 78% 8%;
+    --foreground: 210 30% 95%;
+    --card: 208 62% 12%;
+    --card-foreground: 210 30% 95%;
+    --popover: 208 62% 11%;
+    --popover-foreground: 210 30% 95%;
+    --primary: 44 100% 64%;
+    --primary-foreground: 208 78% 8%;
+    --secondary: 208 46% 17%;
+    --secondary-foreground: 210 30% 95%;
+    --muted: 208 42% 16%;
+    --muted-foreground: 210 20% 66%;
+    --accent: 208 44% 19%;
+    --accent-foreground: 210 30% 95%;
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 208 44% 21%;
+    --input: 208 44% 23%;
+    --ring: 44 100% 64%;
+    --chart-1: 44 100% 64%;
+    --chart-2: 205 60% 52%;
+    --chart-3: 38 70% 62%;
+    --chart-4: 268 35% 62%;
+    --chart-5: 168 40% 50%;
+    --radius: 0.9rem;
+    --font-heading: "Cinzel", ui-serif, Georgia, serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Cinzel", ui-serif, Georgia, serif;
+    --font-script: "Great Vibes", "Segoe Script", cursive;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --navy-deep: #051324;
+    --navy: #071b2e;
+    --navy-mid: #0b2239;
+    --navy-card: #0a1f35;
+    --navy-line: rgba(255, 209, 71, 0.22);
+    --gold: #ffd147;
+    --gold-soft: #ffe9a8;
+    --gold-deep: #e09612;
+    --sidebar-background: 208 62% 11%;
+    --sidebar-foreground: 210 30% 95%;
+    --sidebar-primary: 44 100% 64%;
+    --sidebar-primary-foreground: 208 78% 8%;
+    --sidebar-accent: 208 46% 17%;
+    --sidebar-accent-foreground: 210 30% 95%;
+    --sidebar-border: 208 44% 21%;
+    --sidebar-ring: 44 100% 64%;
+  }
+
+  .dark {
+    --background: 208 78% 8%;
+    --foreground: 210 30% 95%;
+    --card: 208 62% 12%;
+    --card-foreground: 210 30% 95%;
+    --popover: 208 62% 11%;
+    --popover-foreground: 210 30% 95%;
+    --primary: 44 100% 64%;
+    --primary-foreground: 208 78% 8%;
+    --secondary: 208 46% 17%;
+    --secondary-foreground: 210 30% 95%;
+    --muted: 208 42% 16%;
+    --muted-foreground: 210 20% 66%;
+    --accent: 208 44% 19%;
+    --accent-foreground: 210 30% 95%;
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 208 44% 21%;
+    --input: 208 44% 23%;
+    --ring: 44 100% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body,
+  #root,
+  .mitrox-main-wrapper {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  html {
+    background-color: #051324;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    background-color: #051324;
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% -8%, rgba(255, 209, 71, 0.10), transparent 62%),
+      radial-gradient(ellipse 70% 50% at 6% 102%, rgba(14, 63, 110, 0.55), transparent 66%),
+      radial-gradient(ellipse 65% 50% at 98% 12%, rgba(11, 34, 57, 0.85), transparent 62%),
+      linear-gradient(180deg, #051324 0%, #071b2e 46%, #0b2239 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .gold-text {
+    color: var(--gold);
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(118deg, #fff3c4 0%, #ffd147 42%, #e09612 78%, #ffd147 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* the metallic frame shared by every puzzle piece and gold control */
+  .gold-frame {
+    background-image: linear-gradient(148deg, #ffeaa9 0%, #ffd147 24%, #e09612 54%, #b9780a 72%, #ffd147 100%);
+  }
+
+  .gold-hairline {
+    border: 1px solid rgba(255, 209, 71, 0.26);
+  }
+
+  .royal-panel {
+    background-image: linear-gradient(158deg, rgba(11, 34, 57, 0.94), rgba(5, 19, 36, 0.97));
+    border: 1px solid rgba(255, 209, 71, 0.20);
+  }
+
+  .royal-card {
+    background-image: linear-gradient(158deg, rgba(10, 31, 53, 0.96), rgba(6, 22, 40, 0.98));
+    border: 1px solid rgba(255, 209, 71, 0.16);
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 42px rgba(255, 209, 71, 0.16);
+  }
+
+  .gold-glow-strong {
+    box-shadow: 0 0 60px rgba(255, 209, 71, 0.28), 0 0 140px rgba(224, 150, 18, 0.12);
+  }
+
+  .puzzle-lift {
+    box-shadow:
+      0 28px 60px -28px rgba(0, 0, 0, 0.95),
+      0 0 0 1px rgba(255, 209, 71, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+
+  .stone-surface {
+    background-color: var(--navy-mid);
+    border: 1px solid var(--navy-line);
+  }
+
+  .stone-card {
+    background-color: var(--navy-card);
+    border: 1px solid var(--navy-line);
+  }
+
+  .wheel-feather {
+    -webkit-mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.85) 78%, transparent 97%);
+    mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.85) 78%, transparent 97%);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ---- liquid water-ripple screen transition ---- */
+@keyframes ripple-wave {
+  0% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.12);
+  }
+  55% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.4);
+  }
+}
+
+@keyframes ripple-wash {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.ripple-wave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 209, 71, 0.26) 0%,
+    rgba(255, 209, 71, 0.10) 34%,
+    rgba(11, 34, 57, 0.10) 52%,
+    transparent 66%
+  );
+  animation: ripple-wave 880ms cubic-bezier(0.22, 0.68, 0.28, 1) forwards;
+}
+
+.ripple-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(11, 34, 57, 0.55), rgba(5, 19, 36, 0.92));
+  animation: ripple-wash 560ms ease-out forwards;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(-2.5%);
+  }
+  50% {
+    transform: translateY(2.5%);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 9s ease-in-out infinite;
+}
+
+@keyframes gold-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+.animate-gold-pulse {
+  animation: gold-pulse 6s ease-in-out infinite;
+}
+
+/* Palette bridge: the older feature screens still carry the stone palette
+   values; map them onto the midnight-blue scale so every screen matches. */
+[class*="bg-[#191f26]"],
+[class*="bg-[#151a20]"] {
+  background-color: #051324 !important;
+}
+
+[class*="bg-[#1b232c]"] {
+  background-color: #0a1f35 !important;
+}
+
+[class*="bg-[#212932]"] {
+  background-color: #0b2239 !important;
+}
+
+[class*="bg-[#28323e]"] {
+  background-color: #12314d !important;
+}
+
+/* ---- MITROX VIP Gaming & Arcade tactile 3D surfaces ---- */
+.okey-felt {
+  background-color: #0c4d30;
+  background-image:
+    radial-gradient(ellipse 82% 72% at 50% 44%, rgba(34, 139, 84, 0.55) 0%, rgba(12, 77, 48, 0.88) 58%, rgba(5, 39, 23, 0.98) 100%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.014) 0px, rgba(255, 255, 255, 0.014) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 3px);
+}
+
+.okey-rail {
+  background: linear-gradient(160deg, #5a2c14 0%, #3b1a0a 48%, #261005 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 214, 153, 0.25),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.75),
+    0 24px 55px rgba(0, 0, 0, 0.75);
+}
+
+.okey-oak-rack {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(90, 48, 16, 0.14) 0px,
+      rgba(90, 48, 16, 0.14) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(180deg, #d7a15e 0%, #bc7e3c 36%, #9b6027 72%, #764417 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 238, 200, 0.48),
+    inset 0 -4px 8px rgba(42, 20, 4, 0.78),
+    0 12px 26px rgba(0, 0, 0, 0.65);
+}
+
+.okey-oak-groove {
+  background: linear-gradient(180deg, #5c320f 0%, #8a521f 45%, #a86c31 100%);
+  box-shadow:
+    inset 0 3px 5px rgba(28, 12, 2, 0.72),
+    0 1px 0 rgba(255, 230, 180, 0.35);
+}
+
+.okey-endcap {
+  background: linear-gradient(180deg, #3c2212 0%, #231208 55%, #120803 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 215, 160, 0.22),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.85);
+}
+
+.okey-ivory-tile {
+  background: linear-gradient(175deg, #fffef9 0%, #f9f2e1 62%, #ece0c4 100%);
+  border: 1px solid #d5c39e;
+  border-bottom-width: 4px;
+  border-bottom-color: #bfa678;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset -1px 0 0 rgba(255, 255, 255, 0.6),
+    0 4px 6px rgba(0, 0, 0, 0.45);
+}
+
+.okey-ivory-tile-back {
+  background: linear-gradient(175deg, #f5ecd6 0%, #e4d4b2 70%, #cbb489 100%);
+  border: 1px solid #b99f6e;
+  border-bottom-width: 4px;
+  border-bottom-color: #9e8352;
+  box-shadow:
+    inset 0 2px 5px rgba(110, 86, 44, 0.28),
+    0 4px 6px rgba(0, 0, 0, 0.45);
+}
+
+.okey-dot-engrave {
+  box-shadow:
+    inset 0 1.5px 2px rgba(0, 0, 0, 0.48),
+    0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.mahjong-tile-3d {
+  background: linear-gradient(175deg, #fffefb 0%, #f6efe0 72%, #e8dcc2 100%);
+  border: 1px solid #d1c09c;
+  border-bottom: 5px solid #0f6b47;
+  border-right: 3px solid #168459;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    2px 5px 10px rgba(0, 0, 0, 0.55);
+}
+
+.walnut-board {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(28, 12, 4, 0.16) 0px,
+      rgba(28, 12, 4, 0.16) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(145deg, #4b2a16 0%, #341b0d 55%, #231107 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 214, 158, 0.18),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.75);
+}
+
+.marble-light {
+  background:
+    radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.75), transparent 55%),
+    linear-gradient(135deg, #f6f1e6 0%, #e6dcc8 52%, #efe7d6 100%);
+}
+
+.marble-dark {
+  background:
+    radial-gradient(circle at 75% 24%, rgba(212, 175, 55, 0.16), transparent 52%),
+    linear-gradient(135deg, #252c36 0%, #141920 55%, #1d242d 100%);
+}
+
+@keyframes dice-tumble {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(95deg) scale(1.12); }
+  50% { transform: rotate(190deg) scale(0.96); }
+  75% { transform: rotate(280deg) scale(1.08); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.animate-dice-tumble {
+  animation: dice-tumble 420ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-gentle-shake {
+  animation: gentle-shake 340ms ease-in-out;
+}
+
